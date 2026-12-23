@@ -84,6 +84,11 @@ var afterimage_set: int = 0
 var _swing_sfx: String = ""
 
 
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_PREDELETE and is_instance_valid(_avatar_group) and _avatar_group.get_parent() == null:
+		_avatar_group.free()
+
+
 func _process(delta: float) -> void:
 	super._process(delta)
 	_drift_dead(delta)

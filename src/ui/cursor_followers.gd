@@ -9,7 +9,7 @@ extends Node
 const LINK_TIP_CLOSE_DISTANCE: float = 20.0
 
 ## The skill carried toward a key (KeyDrag).
-var carried_icon := KeySlot.new()
+var carried_icon: KeySlot
 ## The character's items and stats the link tooltip compares with (set by the field).
 var inventory_view: Dictionary = { }
 var character_stats: CharacterStats
@@ -33,6 +33,7 @@ func _init(hud: Hud, root: Control, popups: Control) -> void:
 
 ## Adds the carried icon to the Popups layer (when the HUD is ready).
 func add_icon() -> void:
+	carried_icon = KeySlot.new()
 	carried_icon.name = "CarriedIcon"
 	carried_icon.modulate.a = 0.5
 	carried_icon.visible = false

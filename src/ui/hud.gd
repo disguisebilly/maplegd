@@ -906,6 +906,11 @@ func _ready() -> void:
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_SCENE_INSTANTIATED:
 		_take_layers()
+	if what == NOTIFICATION_PREDELETE:
+		# These nodes only join the tree in _ready. An unused HUD still owns them.
+		for child: Node in [key_router, screenshots, controller]:
+			if is_instance_valid(child) and child.get_parent() == null:
+				child.free()
 	if what == NOTIFICATION_WM_CLOSE_REQUEST or what == NOTIFICATION_PREDELETE:
 		# Logging out writes the quest helper once more, without its unfinished automatic entries.
 		if is_instance_valid(quest_helper):

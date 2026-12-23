@@ -96,6 +96,12 @@ var _leave_from := Vector2.ZERO
 var _priority_left_ms: int = 0
 
 
+func _init() -> void:
+	_spin.name = &"Spin"
+	add_child(_spin)
+	_spin.add_child(_sprite)
+
+
 ## Sets the drop up from its DROP_ENTER_FIELD [param message]: a new drop flies in after its delay, one already
 ## there lies on the ground.
 func setup(message: Dictionary) -> void:
@@ -122,9 +128,6 @@ func setup(message: Dictionary) -> void:
 			var corner := Vector2(-(size.x / 2), -size.y)
 			_spin.position = corner + Vector2(size) / 2.0
 			_sprite.position = Vector2(first.origin) + corner - _spin.position
-	_spin.name = &"Spin"
-	add_child(_spin)
-	_spin.add_child(_sprite)
 	if int(message["enter_type"]) == DropPackets.ENTER_NEW:
 		_from = Vector2(int(message["from_x"]), int(message["from_y"]))
 		_point = _from

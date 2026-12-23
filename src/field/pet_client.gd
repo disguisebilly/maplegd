@@ -325,12 +325,8 @@ func bind_hud() -> void:
 	# The pet potion slots: usable with the pet's pouches; a dropped potion is kept with the key settings.
 	hud.equipment_window.get_pet_skill = get_skill
 	pet_changed.connect(hud.equipment_window.refresh)
-	# The summoned pet's Cash slot wears the inventory's blue "activeIcon" frame.
-	pet_changed.connect(
-		func() -> void:
-			hud.item_window.active_pet_slot = slot if has_pet() else 0
-			hud.item_window.refresh(),
-	)
+	# A lambda capturing this RefCounted on its own signal would keep it alive after logout.
+	pet_changed.connect(_refresh_active_pet_slot)
 	hud.equipment_window.pet_potion_set.connect(
 		func(kind: int, item_id: int) -> void:
 			hud.key_router.settings.pet_potions[kind] = item_id
@@ -343,6 +339,12 @@ func bind_hud() -> void:
 	hud.item_window.pet_food_used.connect(feed)
 	# The own Character Info card's pet panel follows the pet while it's open.
 	pet_changed.connect(refresh_own_card)
+
+
+## The summoned pet's Cash slot wears the inventory's blue "activeIcon" frame.
+func _refresh_active_pet_slot() -> void:
+	hud.item_window.active_pet_slot = slot if has_pet() else 0
+	hud.item_window.refresh()
 
 
 ## The local pet as the Character Info card shows it ([method ServerPets.get_info]'s fields; empty with none out).

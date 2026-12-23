@@ -321,6 +321,9 @@ func _notification(what: int) -> void:
 		return false
 	# The distance volume stops following this field's character.
 	Sfx.get_listener = Callable()
+	# A field discarded before _ready never attached its music player.
+	if is_instance_valid(bgm) and bgm.get_parent() == null:
+		bgm.free()
 	if is_instance_valid(hud) and hud.get_parent() != self:
 		hud.queue_free()
 	if is_instance_valid(_screen_fade) and _screen_fade.get_parent() != self:

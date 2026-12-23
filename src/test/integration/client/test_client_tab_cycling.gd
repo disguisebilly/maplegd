@@ -11,6 +11,10 @@ func before_each() -> void:
 	client = ClientFixture.new(self)
 
 
+func after_each() -> void:
+	client.free_field()
+
+
 ## The key belongs to the window on top, and only to the windows the client itself walks. A tab control of its
 ## own does not earn it: the key bindings window has one and is left alone, so Tab falls through to its binding.
 func test_only_the_windows_the_client_walks_answer_for_the_key() -> void:

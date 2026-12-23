@@ -14,6 +14,15 @@ func after_each() -> void:
 	client.free_field()
 
 
+func test_freeing_the_field_releases_the_pet_client() -> void:
+	await client.start("Hero", ServerHarness.HENESYS)
+	var pets: WeakRef = weakref(client.field.pet_client)
+	assert_not_null(pets.get_ref())
+	client.field.free()
+	await get_tree().process_frame
+	assert_null(pets.get_ref(), "pet_changed must not retain its own sender")
+
+
 func test_entering_henesys_shows_the_map_player_and_hud() -> void:
 	await client.start("Hero", ServerHarness.HENESYS)
 	var field: Field = client.field
