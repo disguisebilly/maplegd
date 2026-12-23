@@ -98,6 +98,18 @@ func _process(delta: float) -> void:
 	queue_redraw()
 
 
+## Beds and the Checkered Rocker have two static layers with separate origins.
+## On furniture with a selector, numbered entries are alternative states instead.
+func _get_foreground() -> SpriteData:
+	if item == null or item.furniture.has("selector"):
+		return null
+	var states: Dictionary = item.furniture.get("states", { })
+	var front: SpriteAnimationData = states.get("1")
+	if front == null or front.frames.is_empty() or front.get_property("z") != 1:
+		return null
+	return front.frames[0]
+
+
 func _draw() -> void:
 	if item == null:
 		return
@@ -121,4 +133,11 @@ func _draw() -> void:
 		return
 	if _animation != null and not _animation.frames.is_empty():
 		var frame: SpriteData = _animation.frames[mini(_frame, _animation.frames.size() - 1)]
-		draw_texture(frame.texture, -Vector2(frame.origin))
+		_draw_frame(frame)
+		var front: SpriteData = _get_foreground()
+		if front != null:
+			_draw_frame(front)
+
+
+func _draw_frame(frame: SpriteData) -> void:
+	draw_texture(frame.texture, -Vector2(frame.origin))

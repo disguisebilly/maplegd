@@ -66,6 +66,37 @@ func go_in(session: ClientSession, house_owner: int, password: String = "") -> A
 	return harness.step(session)
 
 
+## Records the frames submitted in draw order. Headless tests cannot inspect the resulting pixels.
+class RecordingFurniture extends FurnitureView:
+	var drawn: Array[SpriteData] = []
+
+	func _draw_frame(frame: SpriteData) -> void:
+		drawn.append(frame)
+
+
+func test_beds_and_rocker_draw_both_layers() -> void:
+	for id: int in [3000005, 3000031, 3000067, 3000098]:
+		var view := RecordingFurniture.new()
+		autofree(view)
+		view.set_piece({ "item": id })
+		view.call(&"_draw")
+		var states: Dictionary = view.item.furniture["states"]
+		var back: SpriteData = (states["0"] as SpriteAnimationData).frames[0]
+		var front: SpriteData = (states["1"] as SpriteAnimationData).frames[0]
+		assert_eq(view.drawn, [back, front] as Array[SpriteData], view.item.item_name)
+		var bounds := Rect2(-Vector2(back.origin), back.texture.get_size())
+		var combined := bounds.merge(Rect2(-Vector2(front.origin), front.texture.get_size()))
+		if id == 3000098:
+			# The armrest overlaps the chair entirely.
+			assert_eq(combined, bounds)
+		else:
+			assert_gt(combined.size.x, bounds.size.x, view.item.item_name)
+		view.set_piece({ "item": DECOR })
+		view.drawn.clear()
+		view.call(&"_draw")
+		assert_eq(view.drawn.size(), 1, "a one-layer piece has no foreground")
+
+
 func test_buying_needs_an_active_grade_two_citizen_with_the_price() -> void:
 	assert_false(housing().buy(owner_session, Citizenship.HENESYS), "not a citizen")
 	make_citizen(owner_session, 1)
