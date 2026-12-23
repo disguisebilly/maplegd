@@ -23,7 +23,7 @@ const WORLD_PACKAGE_RECORD: int = 510013
 ## A package with a 720-hour cooldown kept in QuestEx 510005.
 const COOLDOWN_SN: int = 170000012
 const CRATE: int = 5222000
-## The plain crate's pieces are swapped every two weeks, so the draws are held to one list.
+## The plain crate's pieces rotate, so the draws are held to one list.
 const CRATE_DATE: String = "2026-10-21"
 const CASH: int = ItemData.Tab.CASH
 const DECO: int = ItemData.Tab.DECO
@@ -386,10 +386,10 @@ func test_crate_lists_and_picks() -> void:
 	assert_snapshot("social/crate_picks_seed_99", picks)
 
 
-## The plain crate is restocked every two weeks and every list is kept, so a server can be held to a date; with
+## The plain crate is restocked periodically and every list is kept, so a server can be held to a date; with
 ## none, each crate is stocked with its newest list. The crates that never rotate ignore the date.
 func test_the_crates_are_stocked_for_a_date() -> void:
-	var dates: Array[String] = ["2026-10-21", "2026-11-04", "2026-11-18", "2026-12-02"]
+	var dates: Array[String] = ["2026-10-21", "2026-11-04", "2026-11-18", "2026-12-02", "2026-12-23"]
 	var first: Array[int] = []
 	for date: String in dates:
 		Crates.set_date(date)
@@ -398,6 +398,8 @@ func test_the_crates_are_stocked_for_a_date() -> void:
 	assert_eq(first.size(), first.duplicate().size(), "a list for every date")
 	for item_id: int in first:
 		assert_eq(first.count(item_id), 1, "each date has its own list")
+	Crates.set_date("2026-12-22")
+	assert_eq(int((Crates.get_crates()[CRATE] as Array)[0]["item_id"]), first[-2], "extended December run")
 	Crates.set_date("2026-10-28")
 	assert_eq(int((Crates.get_crates()[CRATE] as Array)[0]["item_id"]), first[0], "the list on sale that day")
 	Crates.set_date("2020-01-01")

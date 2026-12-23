@@ -2,7 +2,7 @@
 "The Cash Shop window" 7: CW's server sends the lists) with Nexon's published rates.
 
 A crate holds one or more dated configurations, newest last. Only the plain Mystery Fashion Crate (5222000)
-rotates: Nexon swaps its 50 pieces every two weeks, and each swap is a new entry here. The others have a single
+rotates: Nexon periodically swaps its 50 pieces, and each swap is a new entry here. The others have a single
 configuration with no date, so they are always current. The server picks a configuration with the
 `[crates] date` rule and falls back to the newest one.
 
@@ -12,8 +12,9 @@ the client's String/Eqp.img. The rates are the ones Nexon published, which that 
 nexon.com/maplestory/general-post/46331 (Mystery Fashion Crate), 45538 (Founder's), 45659 (Aurora),
 46524 (Halloween), 48411 (Black Friday) and 49178 (Holiday).
 
-The Holiday crate's ids were resolved by name against the client instead, and every piece Nexon calls
-dyeable carries `colorvar 1` while its two rings do not, which is the list agreeing with itself.
+The Holiday crate's ids, and the plain crate's December 23 list (sale/49640, general-post/46331), were resolved
+by name against the client instead. Every piece Nexon calls dyeable carries `colorvar 1` and the Holiday
+crate's two rings do not, which is each list agreeing with itself.
 
 Run from tools/: python crate_lists.py ../decomp/bin/2026-11-24
 """
@@ -229,6 +230,56 @@ CRATES: dict[int, list[tuple[str, str]]] = {
 1067043|Red Wild Pants|2.5
 1067055|Rolled-Up Jeans|2.5
 1047236|Vintage Hoodie Jacket|2.5"""),
+        ('2026-12-23', """1007067|Silver Chain Hat|2
+1057121|Seraphim Suit|2
+1057212|Seraphim Dress|2
+1107029|Seraphim Cape|1
+1702175|Dark Seraphim|1
+1007215|Gold Angora Gatsby|2
+1007216|Silver Angora Gatsby|2
+1057235|Silver Angora Fur Dress|2
+1057236|Gold Angora Fur Dress|2
+1057114|White Fur Overcoat|2
+1007478|Snow Flake Hat|2
+1057350|Snowflake Knit|2
+1087048|Luxury Wristwatch|1
+1702198|Blizzard Stick|1
+1007371|Nordic Knitted Beanie|2.5
+1007272|Green Knitted Gumball|2.5
+1007763|Snow Bear Beanie|2.5
+1007584|Knit Flower Hairband|1.5
+1007628|Beanie Headphone|2.5
+1057349|Fashionable Checkerwear|2.5
+1047153|Red Layered Hooded Shirt|2
+1067118|All-Star Blue Jeans|2.5
+1077144|Natural Galoshes|3
+1047190|Celeste Blue Double Coat|2.5
+1047222|Navy Hoodie|2.5
+1067077|Blue Skinny Jeans|2.5
+1077158|Custom Blue High Tops|2.5
+1047243|Fur Vest|2.5
+1067126|Vintage Black Jeans|2.5
+1077197|White Boots|2.5
+1007536|Tiger-Print Cap|2.5
+1047241|Tiger-Print Scarf & Top|2.5
+1067180|Tiger-Print Leggings|2.5
+1047197|"Black Tie Affair" Dress Shirt|2.5
+1067147|"Black Tie Affair" Dress Pants|2.5
+1057185|Rabbit Fur Dress|2
+1047169|Pointed Double Coat|2.5
+1067000|Red Hip-Hop Pants|2.5
+1017085|Cold Sweat|1
+1017055|Jester Mask|1
+1027058|Pink Sunglasses|1
+1107078|Mini-Mini Slime|1
+1107044|Cotton Blanket|1
+1107003|Green Nymph Wing|1
+1007511|Brown Puppy Ears|1.5
+1077117|Puppy Slippers|2
+1007760|Puffram Hat|2
+1057440|Puffram Onesie|2
+1077247|Puffram Shoes|2
+1087083|Puffram Gloves|2"""),
     ],
     5222001: [
         ('', """1007077|Angel Halo|1

@@ -102,7 +102,7 @@ func test_beauty_pools() -> void:
 		for random: bool in [true, false]:
 			for gender: int in [0, 1]:
 				var pool: Array[int] = Beauty.get_pool(kind, random, gender)
-				# The Mystery lists rotate server-side every two weeks, so only their shape is pinned here.
+				# The snapshot tracks the rotation. Each pool always has six styles.
 				assert_eq(pool.size(), 6, "%s %s %d has six styles" % [kind, random, gender])
 				pools["%s %s %d" % [kind, random, gender]] = pool
 	assert_eq(Beauty.get_pool(Beauty.SKIN, false, 0), [] as Array[int])

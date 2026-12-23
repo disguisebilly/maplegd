@@ -25,7 +25,7 @@ static var _date: String = ""
 
 
 ## Opens the crates as they were on [param on_date] ("YYYY-MM-DD"), or, with "", as each is stocked now. Nexon
-## swaps the plain crate's 50 pieces every two weeks and leaves the others alone, so only that one has more than
+## swaps the plain crate's 50 pieces periodically and leaves the others alone, so only that one has more than
 ## one configuration. The dedicated server sets this from its "[crates] date" rule ([ServerRules]); the client
 ## never needs it, since every crate is listed whatever the date.
 static func set_date(on_date: String) -> void:

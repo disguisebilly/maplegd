@@ -12,7 +12,7 @@
 ## offer the parts live keeps for a random roll as well, so every symbol and color can be picked by hand; off by
 ## default, which leaves those seven symbols and three colors to the roll (guild.md 10).
 ## [br][member crate_date] ([code][crates] date[/code]): the date the Mystery Fashion Crates are stocked for
-## ("YYYY-MM-DD"), since Nexon swaps the plain crate's 50 pieces every two weeks ([Crates]). Empty, the default,
+## ("YYYY-MM-DD"), since Nexon swaps the plain crate's 50 pieces periodically ([Crates]). Empty, the default,
 ## takes each crate's newest list.
 class_name ServerRules
 extends RefCounted
